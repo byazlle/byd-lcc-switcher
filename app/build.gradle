@@ -16,7 +16,7 @@ android {
 
     signingConfigs {
         release {
-            storeFile file('../keystore/lccswitch.p12')
+            storeFile file('keystore/lccswitch.p12')
             storeType 'PKCS12'
             storePassword 'lccswitch@2026'
             keyAlias 'lccswitch'
