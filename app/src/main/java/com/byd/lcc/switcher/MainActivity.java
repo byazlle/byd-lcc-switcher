@@ -288,8 +288,12 @@ public class MainActivity extends Activity {
 
     private void onConnectClick() {
         runTask("连接本机 ADB", () -> {
-            connectOrThrow();
-            log("✓ ADB 连接成功，可以一键安装 / 恢复了");
+            try {
+                connectOrThrow();
+                log("✓ ADB 连接成功，可以一键安装 / 恢复了");
+            } catch (IOException e) {
+                log("✗ 连接失败：" + e.getMessage());
+            }
         });
     }
 
