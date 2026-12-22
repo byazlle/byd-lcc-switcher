@@ -383,7 +383,7 @@ public class MainActivity extends Activity {
             int id = pi.createSession(p);
             session = pi.openSession(id);
             in = getAssets().open(ASSET_NAME);
-            os = session.openOutputStream();
+            os = session.openWrite("base.apk", 0, size > 0 ? size : -1);
             byte[] buf = new byte[65536];
             int n;
             long sent = 0;
