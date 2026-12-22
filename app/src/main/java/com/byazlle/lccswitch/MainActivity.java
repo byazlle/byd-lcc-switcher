@@ -1,4 +1,4 @@
-package com.byd.lcc.switcher;
+package com.byazlle.lccswitch;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     private static final String REMOTE_APK = "/data/local/tmp/carsetting_old.apk";
     private static final long OLD_VERSION = 30503058L;
     private static final long NEW_VERSION = 10701206L;
-    private static final String ACTION_INSTALL_RESULT = "com.byd.lcc.switcher.INSTALL_RESULT";
+    private static final String ACTION_INSTALL_RESULT = "com.byazlle.lccswitch.INSTALL_RESULT";
     private static final int REQ_UNINSTALL = 1001;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -59,7 +59,6 @@ public class MainActivity extends Activity {
     private TextView tvProgress;
     private TextView tvLog;
     private ScrollView logScroll;
-    private Button btnConnect;
     private Button btnInstall;
     private Button btnOpen;
     private Button btnRestore;
@@ -71,7 +70,7 @@ public class MainActivity extends Activity {
             String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
             if (status == PackageInstaller.STATUS_SUCCESS) {
                 log("✓ 系统安装器：安装成功");
-                log("下一步：点【③ 打开设置】→ 驾驶辅助 → 打开【车道巡航辅助】");
+                log("下一步：点【② 打开设置】→ 驾驶辅助 → 打开【车道巡航辅助】");
             } else {
                 log("✗ 系统安装器：失败 status=" + status + " " + (msg == null ? "" : msg));
             }
@@ -91,12 +90,10 @@ public class MainActivity extends Activity {
         tvProgress = findViewById(R.id.tvProgress);
         tvLog = findViewById(R.id.tvLog);
         logScroll = findViewById(R.id.logScroll);
-        btnConnect = findViewById(R.id.btnConnect);
         btnInstall = findViewById(R.id.btnInstall);
         btnOpen = findViewById(R.id.btnOpen);
         btnRestore = findViewById(R.id.btnRestore);
 
-        btnConnect.setOnClickListener(v -> onConnectClick());
         btnInstall.setOnClickListener(v -> onInstallClick());
         btnOpen.setOnClickListener(v -> onOpenClick());
         btnRestore.setOnClickListener(v -> onRestoreClick());
@@ -155,7 +152,6 @@ public class MainActivity extends Activity {
         boolean on = adb != null && adb.isConnected();
         tvStatus.setText(on ? "ADB 已连接" : "ADB 未连接");
         statusDot.setBackgroundResource(on ? R.drawable.dot_on : R.drawable.dot_off);
-        btnConnect.setText(on ? "① ADB 已连接（点击重连）" : "① 连接本机 ADB");
     }
 
     private void refreshVersion() {
@@ -178,7 +174,7 @@ public class MainActivity extends Activity {
     }
 
     private void setButtonsEnabled(boolean en) {
-        for (Button b : new Button[]{btnConnect, btnInstall, btnOpen, btnRestore}) {
+        for (Button b : new Button[]{btnInstall, btnOpen, btnRestore}) {
             b.setEnabled(en);
             b.setAlpha(en ? 1f : 0.45f);
         }
@@ -286,17 +282,6 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------------ actions
 
-    private void onConnectClick() {
-        runTask("连接本机 ADB", () -> {
-            try {
-                connectOrThrow();
-                log("✓ ADB 连接成功，可以一键安装 / 恢复了");
-            } catch (IOException e) {
-                log("✗ 连接失败：" + e.getMessage());
-            }
-        });
-    }
-
     private void onInstallClick() {
         runTask("安装旧版设置", () -> {
             boolean connected;
@@ -365,7 +350,7 @@ public class MainActivity extends Activity {
             log("pm install 返回（exit=" + r.exit + "）：" + (out.isEmpty() ? "(空)" : out));
             if (out.contains("Success")) {
                 log("✓ 旧版设置安装成功");
-                log("下一步：点【③ 打开设置】→ 驾驶辅助 → 打开【车道巡航辅助】");
+                log("下一步：点【② 打开设置】→ 驾驶辅助 → 打开【车道巡航辅助】");
             } else {
                 log("✗ 安装失败，见上方输出");
             }
@@ -440,7 +425,7 @@ public class MainActivity extends Activity {
                     log("✗ 打开失败：" + e);
                 }
             });
-            log("已打开设置。请进入 驾驶辅助 → 打开【车道巡航辅助】，弹窗确认后回到本应用，点【④ 恢复原版设置】。");
+            log("已打开设置。请进入 驾驶辅助 → 打开【车道巡航辅助】，弹窗确认后回到本应用，点【③ 恢复原版设置】。");
         });
     }
 

@@ -73,31 +73,18 @@
         </LinearLayout>
 
         <Button
-            android:id="@+id/btnConnect"
+            android:id="@+id/btnInstall"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_btn_primary"
             android:backgroundTint="@null"
             android:stateListAnimator="@null"
-            android:text="① 连接本机 ADB"
+            android:text="① 安装旧版设置"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnInstall"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_btn_dark"
-            android:backgroundTint="@null"
-            android:stateListAnimator="@null"
-            android:text="② 安装旧版设置"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
 
         <Button
             android:id="@+id/btnOpen"
@@ -107,7 +94,7 @@
             android:background="@drawable/bg_btn_dark"
             android:backgroundTint="@null"
             android:stateListAnimator="@null"
-            android:text="③ 打开设置"
+            android:text="② 打开设置"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
@@ -120,7 +107,7 @@
             android:background="@drawable/bg_btn_danger"
             android:backgroundTint="@null"
             android:stateListAnimator="@null"
-            android:text="④ 恢复原版设置"
+            android:text="③ 恢复原版设置"
             android:textAllCaps="false"
             android:textColor="#FFB4AB"
             android:textSize="16sp" />
@@ -130,7 +117,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:lineSpacingExtra="3dp"
-            android:text="使用步骤：连接本机 ADB（首次需在车机屏幕点“允许”）→ 安装旧版设置 → 打开设置 → 在 驾驶辅助 中打开【车道巡航辅助】并确认 → 返回本应用 → 恢复原版设置。"
+            android:text="使用步骤：安装旧版设置（首次会自动连接本机 ADB 并请求授权）→ 打开设置 → 在 驾驶辅助 中打开【车道巡航辅助】并确认 → 返回本应用 → 恢复原版设置。"
             android:textColor="#8B93A7"
             android:textSize="12sp" />
 

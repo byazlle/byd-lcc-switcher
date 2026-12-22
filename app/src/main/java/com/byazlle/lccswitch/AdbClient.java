@@ -1,4 +1,4 @@
-package com.byd.lcc.switcher;
+package com.byazlle.lccswitch;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;

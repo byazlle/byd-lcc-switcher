@@ -3,20 +3,35 @@ plugins {
 }
 
 android {
-    namespace 'com.byd.lcc.switcher'
+    namespace 'com.byazlle.lccswitch'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.byd.lcc.switcher"
+        applicationId "com.byazlle.lccswitch"
         minSdk 30
         targetSdk 31
         versionCode 1
-        versionName "1.0"
+        versionName "2.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/lccswitch.p12')
+            storeType 'PKCS12'
+            storePassword 'lccswitch@2026'
+            keyAlias 'lccswitch'
+            keyPassword 'lccswitch@2026'
+        }
     }
 
     buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
         debug {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
 
